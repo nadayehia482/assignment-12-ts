@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <link rel="icon" type="image/png" href="icon/light.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <script src="JS/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1><i class="fa-solid fa-table-columns"></i> Kanban</h1>
+      <button type="button" id="addBtn" aria-label="Add task">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </header>
+
+    <main id="board">
+      <section class="column" data-status="todo">
+        <div class="column-head">
+          <span class="icon"><i class="fa-solid fa-clipboard-list"></i></span>
+          <div>
+            <h2>To Do</h2>
+            <p class="count">0 tasks</p>
+          </div>
+        </div>
+        <div class="list"></div>
+      </section>
+      <section class="column" data-status="progress">
+        <div class="column-head">
+          <span class="icon"><i class="fa-solid fa-spinner"></i></span>
+          <div>
+            <h2>In Progress</h2>
+            <p class="count">0 tasks</p>
+          </div>
+        </div>
+        <div class="list"></div>
+      </section>
+      <section class="column" data-status="done">
+        <div class="column-head">
+          <span class="icon"><i class="fa-solid fa-circle-check"></i></span>
+          <div>
+            <h2>Completed</h2>
+            <p class="count">0 tasks</p>
+          </div>
+        </div>
+        <div class="list"></div>
+      </section>
+    </main>
+
+    <footer>
+      Made with <i class="fa-solid fa-heart"></i> by Route Academy
+    </footer>
+
+    <dialog id="taskDialog">
+      <div class="modal-head">
+        <h2 id="dialogTitle">Create New Task</h2>
+        <button type="button" id="closeBtn" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="taskForm">
+        <label
+          ><span><i class="fa-solid fa-heading"></i> Task Title <b>*</b></span>
+          <input
+            id="title"
+            required
+            maxlength="80"
+            placeholder="What needs to be done?"
+            autofocus
+        /></label>
+        <div class="row">
+          <label
+            ><span><i class="fa-solid fa-flag"></i> Priority</span>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select></label
+          >
+          <label
+            ><span><i class="fa-regular fa-calendar"></i> Due Date</span>
+            <input type="date" id="dueDate"
+          /></label>
+        </div>
+        <label
+          ><span><i class="fa-solid fa-align-left"></i> Description</span>
+          <textarea
+            id="description"
+            rows="4"
+            maxlength="500"
+            placeholder="Add more details about this task..."
+          ></textarea>
+          <small id="charCount">0/500</small></label
+        >
+        <div class="buttons">
+          <button type="button" id="cancelBtn">Cancel</button>
+          <button type="submit" id="submitBtn" class="primary">
+            + Add Task
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
